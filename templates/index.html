@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AtheroSignal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="header">
+      <h1>AtheroSignal</h1>
+      <p class="sub">Interpretable Immune Risk Modeling</p>
+  </div>
+
+  <section class="grid">
+
+    <!-- MODEL PERFORMANCE -->
+    <div class="card">
+      <h2>Model Performance</h2>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpiLabel">LOOCV Accuracy</div>
+          <div class="kpiValue">{{ "%.1f"|format(data.acc*100) }}%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiLabel">LOOCV AUC</div>
+          <div class="kpiValue">{{ "%.3f"|format(data.auc) }}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiLabel">PC1 Variance</div>
+          <div class="kpiValue">{{ "%.1f"|format(data.pc1_var*100) }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYZE NEW SAMPLE -->
+    <div class="card">
+      <h2>Analyze New Sample</h2>
+
+      <form action="/predict" method="post" enctype="multipart/form-data">
+       <input type="file" name="file"><br><br>
+<button type="submit">Run AtheroSignal</button>
+      </form>
+
+      {% if result %}
+        <div class="resultBox">
+          {{ result }}
+        </div>
+      {% endif %}
+    </div>
+
+
+{% if bio_summary %}
+<div class="card span2">
+  <h2>Biological Interpretation</h2>
+  <ul class="bio-list">
+    {% for item in bio_summary %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+<!-- HEART VISUAL PANEL -->
+<div class="card span2" style="text-align:center;">
+  <h2>AtheroSignal</h2>
+
+ <div style="margin-top:20px;">
+  <svg width="160" height="150" viewBox="0 0 200 180"
+       class="{% if heart_state == 'high' %}heart-high{% else %}heart-low{% endif %}">
+    
+    <path d="M100 160 
+             L30 90 
+             A40 40 0 0 1 100 50 
+             A40 40 0 0 1 170 90 
+             Z"/>
+
+    <polyline points="45,100 75,100 90,80 110,120 125,100 155,100"
+              fill="none"
+              stroke="white"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+  </svg>
+</div>
+
+  <p style="margin-top:20px; font-size:16px;">
+    Detecting immune-related cardiovascular risk signals 
+    through interpretable gene expression modeling.
+  </p>
+</div>
+
+  </section>
+
+<div class="footer">
+  AtheroSignal • Bhavika Bhima
+</div>
+</div>
+</body>
+</html>

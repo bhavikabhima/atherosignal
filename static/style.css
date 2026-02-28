@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 40px;
+  background: linear-gradient(to bottom right, #e9a3a3, #d87b7b);
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.header {
+  margin-bottom: 30px;
+  text-align: center;
+  word-spacing: 2px;
+}
+
+h1 {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 42px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: 16px;
+  color: #333;
+}
+
+.card {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(4px);
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  margin-bottom: 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.kpis {
+  display: flex;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.kpi {
+  background: rgba(255,255,255,0.7);
+  padding: 18px;
+  border-radius: 14px;
+  min-width: 140px;
+  text-align: center;
+}
+
+.kpiLabel {
+  font-size: 13px;
+  color: #555;
+}
+
+.kpiValue {
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.pipeline {
+  text-align: center;
+  font-size: 18px;
+  padding: 30px 0;
+}
+
+.pipeline span {
+  font-weight: 600;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #d87b7b;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  .analyze-section input[type="file"] {
+    margin-bottom: 15px;
+}
+}
+
+input[type="file"] {
+  margin-top: 12px;
+}
+
+.resultBox {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(220,240,255,0.9);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #333;
+}
+
+
+/* HEART COLOR CONTROL (NO ANIMATION) */
+
+.heart-high path {
+    fill: #b71c1c;   /* Dark red */
+}
+
+.heart-low path {
+    fill: #ef9a9a;   /* Light red */
+}
+
+/* Keep pulse line white */
+.heart-high polyline,
+.heart-low polyline {
+    stroke: white;
+}
+
+svg {
+  transition: all 0.3s ease;
+}
+.bio-box {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f1f1f1;
+    border-radius: 14px;
+    text-align: left;
+    font-size: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.bio-box h3 {
+    margin-top: 0;
+}
+
+.bio-list {
+  text-align: left;
+  margin-top: 15px;
+  padding-left: 20px;
+}
+
+.bio-list li {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
